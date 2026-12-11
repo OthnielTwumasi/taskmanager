@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <title>One task page</title>
+</head>
+<body>
+    <h1>SELECTED TASK NO {{task.id}}</h1>
+  <article>
+      <h2>{{task.name}}</h2>
+    {% if task.done %}
+     <p>Done</p>
+    {% else %}
+    <p>Not done</p>
+    {% endif %}
+
+     {% if task.notes %}
+     <p>{{task.notes}}</p>
+    {% else %}
+    <p>No notes </p>
+    {% endif %}
+  </article>
+   
+</body>
+</html>

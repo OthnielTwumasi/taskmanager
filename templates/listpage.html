@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/htmx.org@2"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.slate.min.css">
+</head>
+<body>
+    <main class = "container">
+    <h1>LIST OF TASKS</h1>
+    {% if tasks %}
+     <ul>
+        {% for task in tasks %}
+        <article id = "task-{{task.id}}">
+            <h3><a href="/tasks/{{task.id}}" class="contrast">{{task.name}}</a></h3> <p id="status-{{task.id}}"> {% if task.done %} done {% else %} not done{% endif %} </p> 
+            <div role="group">
+                <button class="primary" hx-put="/tasks/{{task.id}}" hx-target="#status-{{task.id}}" hx-swap="innerHTML">Toggle</button> <button class = "outline secondary" hx-delete="/tasks/{{task.id}}" hx-swap="outerHTML" hx-target="#task-{{task.id}}" >Delete</button>
+            </div>
+        </article>
+        {% endfor %}
+     </ul>
+    {% else %}
+     <p>No tasks yet</p>
+    {% endif %}
+    </main>
+</body>
+</html>

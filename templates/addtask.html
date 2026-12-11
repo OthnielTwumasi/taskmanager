@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tasks</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.slate.min.css">
+    <style>
+        #done{
+            margin:1rem;
+        }
+        
+    </style>
+</head>
+<body>
+    <main class = "container">
+    <h1>Add new task</h1>
+    <form action="/addtask" method = "POST">
+        <input type="text" name="name", placeholder = "title">
+        <input type="radio" name="done" id ="done" placeholder="done", value="True" >
+        <label for="done">Done</label>
+         <input type="radio" name="done" id= "not-done" placeholder="notDone" value="False">
+          <label for="not-done">Not Done</label>
+        <textarea name="notes" placeholder="notes"></textarea>
+        <button type="submit">Add task</button>
+    </form>
+    </main>
+</body>
+</html>
